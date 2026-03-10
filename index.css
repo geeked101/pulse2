@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@theme {
+    --color-pulse-yellow: #FFD700;
+    --color-pulse-red: #DC2626;
+    --color-pulse-dark: #1A1A1A;
+    --font-sans: "Inter", sans-serif;
+    --font-poppins: "Poppins", sans-serif;
+
+    --animate-fade-in-up: fadeInUp 0.5s ease-out;
+    --animate-pulse-subtle: pulseSubtle 2s infinite ease-in-out;
+
+    @keyframes fadeInUp {
+        0% {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        100% {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes pulseSubtle {
+
+        0%,
+        100% {
+            transform: scale(1);
+        }
+
+        50% {
+            transform: scale(1.03);
+        }
+    }
+}
+
+/* Global Styles for Pulse Fitness Gym */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=Poppins:wght@600;700&display=swap');
+
+:root {
+    --pulse-yellow: #FFD700;
+    --pulse-red: #DC2626;
+    --pulse-dark: #1A1A1A;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    background-color: var(--pulse-dark);
+    color: #ffffff;
+}
+
+/* Premium Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--pulse-dark);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #333;
+    border-radius: 5px;
+    border: 2px solid var(--pulse-dark);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--pulse-red);
+}
+
+/* Selection Color */
+::selection {
+    background-color: var(--pulse-yellow);
+    color: var(--pulse-dark);
+}
+
+/* Leaflet Map Styling Overrides */
+.leaflet-container {
+    background: #222 !important;
+    border-radius: 1rem;
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+    background: var(--pulse-dark) !important;
+    color: white !important;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Utility Classes for Premium Effects */
+.glass-effect {
+    background: rgba(26, 26, 26, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.text-gradient {
+    background: linear-gradient(to right, var(--pulse-yellow), #FFA500);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}

@@ -17,7 +17,7 @@ const Footer: React.FC = () => {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <h3 className="text-2xl font-bold text-pulse-yellow font-poppins mb-2">{APP_NAME}</h3>
         <p className="mb-6 text-sm">Ignite Your Potential. Feel the Beat of Your Strength.</p>
-        
+
         <div className="flex justify-center space-x-6 mb-8">
           <SocialIcon href="#" label="Facebook">
             <svg className="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -35,13 +35,14 @@ const Footer: React.FC = () => {
             </svg>
           </SocialIcon>
         </div>
-        
+
         <nav className="mb-6">
           <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
             <li><a href="#home" className="hover:text-pulse-yellow">Home</a></li>
             <li><a href="#about" className="hover:text-pulse-yellow">About Us</a></li>
             <li><a href="#schedule" className="hover:text-pulse-yellow">Schedule</a></li>
             <li><a href="#pricing" className="hover:text-pulse-yellow">Pricing</a></li>
+            <li><a href="#testimonials" className="hover:text-pulse-yellow">Testimonials</a></li>
             <li><a href="#contact" className="hover:text-pulse-yellow">Contact</a></li>
             <li><a href="#" className="hover:text-pulse-yellow">Privacy Policy</a></li>
             <li><a href="#" className="hover:text-pulse-yellow">Terms of Service</a></li>

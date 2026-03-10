@@ -47,8 +47,21 @@ const AboutUsSection: React.FC = () => {
     >
       <div className="max-w-6xl mx-auto px-4">
 
+        {/* IMAGES - FULL VIEW */}
+        <div className="grid md:grid-cols-2 gap-12 mb-16">
+          {[aboutImage, tanjiroImage].map((img, i) => (
+            <div key={i} className="overflow-hidden rounded-2xl bg-black shadow-2xl">
+              <img
+                src={img}
+                alt="About Pulse Gym"
+                className="w-full h-[400px] md:h-[520px] object-contain"
+              />
+            </div>
+          ))}
+        </div>
+
         {/* TEXT */}
-        <div className="max-w-4xl mx-auto text-center space-y-6 mb-20">
+        <div className="max-w-4xl mx-auto text-center space-y-6 mb-24">
           {ABOUT_US_CONTENT.paragraphs.map((p, i) => (
             <p
               key={i}
@@ -56,19 +69,6 @@ const AboutUsSection: React.FC = () => {
             >
               {p}
             </p>
-          ))}
-        </div>
-
-        {/* IMAGES - FULL VIEW */}
-        <div className="grid md:grid-cols-2 gap-12 mb-24">
-          {[aboutImage, tanjiroImage].map((img, i) => (
-            <div key={i} className="overflow-hidden rounded-2xl bg-black">
-              <img
-                src={img}
-                alt="About Pulse Gym"
-                className="w-full h-[400px] md:h-[520px] object-contain"
-              />
-            </div>
           ))}
         </div>
 

@@ -7,6 +7,7 @@ export const NAVIGATION_LINKS: NavLink[] = [
   { id: 'about', label: 'About Us' },
   { id: 'schedule', label: 'Schedule' },
   { id: 'pricing', label: 'Pricing' },
+  { id: 'testimonials', label: 'Testimonials' },
   { id: 'contact', label: 'Contact Us' },
 ];
 
@@ -117,6 +118,30 @@ export const ABOUT_US_CONTENT = {
     { title: "Supportive Community", description: "Train with like-minded individuals.", icon: "S" }
   ]
 };
+
+export const TESTIMONIALS = [
+  {
+    id: 1,
+    name: "John Doe",
+    role: "Member since 2023",
+    quote: "The energy here is infectious! The trainers actually care about your progress, and the equipment is top-tier.",
+    image: "https://i.pravatar.cc/150?u=john"
+  },
+  {
+    id: 2,
+    name: "Sarah Kimani",
+    role: "Yoga Enthusiast",
+    quote: "The sunrise yoga classes are the best way to start my day. Pulse has become my second home.",
+    image: "https://i.pravatar.cc/150?u=sarah"
+  },
+  {
+    id: 3,
+    name: "Michael Chen",
+    role: "Weightlifter",
+    quote: "Best gym in Kitisuru. The community is supportive and the facilities are always clean and well-maintained.",
+    image: "https://i.pravatar.cc/150?u=mike"
+  }
+];
 
 export const CONTACT_INFO = {
   address: "Kitisuru Mall",

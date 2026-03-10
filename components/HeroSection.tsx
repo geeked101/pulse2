@@ -1,7 +1,7 @@
 
 import React from 'react';
 import { APP_NAME } from '../constants';
-import heroBg from '../assets/hero-bg.jpg';
+import heroVideo from '../assets/bg.mp4';
 
 const HeroSection: React.FC = () => {
   const scrollToPricing = () => {
@@ -16,14 +16,18 @@ const HeroSection: React.FC = () => {
 
   return (
     <section id="home" className="relative h-screen flex items-center justify-center text-center overflow-hidden">
-      {/* Background Image */}
-      <div
-        className="absolute inset-0 bg-cover bg-center z-0"
-        style={{ backgroundImage: `url(${heroBg})` }}
+      {/* Background Video */}
+      <video
+        autoPlay
+        muted
+        loop
+        playsInline
+        className="absolute inset-0 w-full h-full object-cover z-0"
       >
-        {/* Overlay */}
-        <div className="absolute inset-0 bg-black opacity-60"></div>
-      </div>
+        <source src={heroVideo} type="video/mp4" />
+      </video>
+      {/* Overlay */}
+      <div className="absolute inset-0 bg-black opacity-60 z-0"></div>
 
       {/* Content */}
       <div className="relative z-10 p-4 container mx-auto animate-fade-in-up">

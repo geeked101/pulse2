@@ -5,6 +5,7 @@ import HeroSection from './components/HeroSection';
 import AboutUsSection from './components/AboutUsSection';
 import ScheduleSection from './components/ScheduleSection';
 import PricingSection from './components/PricingSection';
+import TestimonialsSection from './components/TestimonialsSection';
 import ContactUsSection from './components/ContactUsSection';
 import Footer from './components/Footer';
 
@@ -17,6 +18,7 @@ const App: React.FC = () => {
         <AboutUsSection />
         <ScheduleSection />
         <PricingSection />
+        <TestimonialsSection />
         <ContactUsSection />
       </main>
       <Footer />
