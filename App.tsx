@@ -7,6 +7,7 @@ import ScheduleSection from './components/ScheduleSection';
 import PricingSection from './components/PricingSection';
 import TestimonialsSection from './components/TestimonialsSection';
 import ContactUsSection from './components/ContactUsSection';
+import TrainersSection from './components/TrainersSection';
 import Footer from './components/Footer';
 
 const App: React.FC = () => {
@@ -16,9 +17,10 @@ const App: React.FC = () => {
       <main className="flex-grow">
         <HeroSection />
         <AboutUsSection />
+        <TrainersSection />
         <ScheduleSection />
         <PricingSection />
-        <TestimonialsSection />
+{/* <TestimonialsSection /> */}
         <ContactUsSection />
       </main>
       <Footer />

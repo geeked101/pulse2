@@ -74,39 +74,68 @@ const ContactUsSection: React.FC = () => {
   };
 
   return (
-    <SectionWrapper id="contact" title="Visit Us" subtitle="Find us at Kitisuru Mall and start your transformation today!" bgClassName="bg-neutral-800">
-      <div className="grid md:grid-cols-2 gap-12 items-stretch">
-        <div className="bg-pulse-dark p-8 rounded-lg shadow-xl flex flex-col justify-center border border-white/5">
-          <h3 className="text-3xl font-bold text-pulse-yellow mb-8 tracking-wide">Location & Hours</h3>
-          <div className="space-y-6 text-gray-300">
-            <div className="flex items-start">
+    <SectionWrapper id="contact" title="Visit Us" subtitle="Find us at Kitisuru West Mall and start your transformation today!" bgClassName="bg-neutral-800">
+      <div className="grid lg:grid-cols-2 gap-12 items-stretch">
+        <div className="bg-pulse-dark p-8 md:p-12 rounded-3xl shadow-2xl flex flex-col justify-center border border-white/5 relative overflow-hidden">
+          {/* Background Accent */}
+          <div className="absolute top-0 right-0 w-32 h-32 bg-pulse-red/10 rounded-full blur-3xl -mr-16 -mt-16"></div>
+          
+          <h3 className="text-3xl md:text-4xl font-black text-pulse-yellow mb-10 tracking-tight uppercase italic">Location & Contact</h3>
+          
+          <div className="space-y-8 text-gray-300 relative z-10">
+            <div className="flex items-start group">
               <InfoIcon type="map-pin" />
-              <div className="text-lg">
-                <p className="font-semibold text-white">The Pulse Fitness Gym</p>
-                <p>{CONTACT_INFO.address}</p>
-                <p className="text-sm text-gray-400">Nairobi, Kenya</p>
+              <div className="text-lg transition-colors group-hover:text-white">
+                <p className="font-bold text-white uppercase text-sm tracking-widest mb-1 text-pulse-red">The Facility</p>
+                <p className="font-semibold leading-tight">{CONTACT_INFO.address}</p>
+                <p className="text-sm text-gray-500 mt-1">{CONTACT_INFO.locationDetails}</p>
               </div>
             </div>
-            <div className="flex items-center group">
-              <InfoIcon type="phone" />
-              <a href={`tel:${CONTACT_INFO.phone}`} className="text-lg group-hover:text-pulse-yellow transition-colors">{CONTACT_INFO.phone}</a>
+
+            <div className="grid sm:grid-cols-2 gap-8">
+              <div className="flex items-center group">
+                <InfoIcon type="phone" />
+                <div>
+                  <p className="text-[10px] uppercase tracking-widest text-gray-500 font-bold mb-1">Call Us</p>
+                  <a href={`tel:${CONTACT_INFO.phone}`} className="text-lg font-bold text-white group-hover:text-pulse-yellow transition-colors">{CONTACT_INFO.phone}</a>
+                </div>
+              </div>
+              <div className="flex items-center group">
+                <InfoIcon type="mail" />
+                <div>
+                  <p className="text-[10px] uppercase tracking-widest text-gray-500 font-bold mb-1">Email</p>
+                  <a href={`mailto:${CONTACT_INFO.email}`} className="text-sm font-bold text-white group-hover:text-pulse-yellow transition-colors truncate">{CONTACT_INFO.email}</a>
+                </div>
+              </div>
             </div>
-            <div className="flex items-center group">
-              <InfoIcon type="mail" />
-              <a href={`mailto:${CONTACT_INFO.email}`} className="text-lg group-hover:text-pulse-yellow transition-colors">{CONTACT_INFO.email}</a>
-            </div>
-            <div className="flex items-start pt-6 border-t border-neutral-700/50">
-              <InfoIcon type="clock" />
-              <div>
-                <h4 className="font-semibold text-pulse-yellow mb-3 uppercase tracking-wider text-sm">Operating Hours</h4>
-                {CONTACT_INFO.hours.map(hour => <p key={hour} className="text-sm mb-1">{hour}</p>)}
+
+            <div className="pt-8 border-t border-neutral-800/80">
+              <div className="grid sm:grid-cols-2 gap-10">
+                <div className="flex items-start">
+                  <InfoIcon type="clock" />
+                  <div>
+                    <h4 className="font-bold text-pulse-yellow mb-4 uppercase tracking-tighter text-sm italic">Hours of Power</h4>
+                    <div className="space-y-2">
+                       {CONTACT_INFO.hours.map(hour => (
+                         <p key={hour} className="text-xs font-medium text-gray-400 border-l-2 border-pulse-red/30 pl-3 py-0.5">{hour}</p>
+                       ))}
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </div>
 
-        <div className="relative z-10">
-          <div id="map" className="w-full h-[450px] md:h-full rounded-2xl shadow-2xl border-4 border-pulse-dark min-h-[400px] grayscale-[0.2] contrast-[1.1]"></div>
+        <div className="relative z-10 group min-h-[500px] cursor-pointer" onClick={() => {
+          if (window.confirm("Do you want to open Google Maps for directions?")) {
+            window.open("https://www.google.com/maps/search/?api=1&query=-1.2297,36.7628", "_blank");
+          }
+        }}>
+          <div id="map" className="w-full h-full rounded-3xl shadow-2xl border-2 border-white/5 min-h-[400px] grayscale-[0.3] group-hover:grayscale-0 transition-all duration-700 contrast-[1.1]"></div>
+          <div className="absolute inset-x-4 bottom-4 bg-pulse-dark/90 backdrop-blur-md p-4 rounded-2xl border border-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none">
+            <p className="text-pulse-yellow font-black text-xs uppercase tracking-[0.2em] text-center">Click to Open in Google Maps for Directions</p>
+          </div>
         </div>
       </div>
     </SectionWrapper>

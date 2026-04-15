@@ -1,8 +1,9 @@
 import React from "react";
 import SectionWrapper from "./SectionWrapper";
 import { ABOUT_US_CONTENT } from "../constants";
-import aboutImage from "../assets/about-hero.jpg";
-import tanjiroImage from "../assets/about-tanjiro.jpg";
+import vid1 from "../assets/vid1.mp4";
+import vid2 from "../assets/vid2.mp4";
+
 
 const AboutUsSection: React.FC = () => {
   const Icon: React.FC<{ type: string }> = ({ type }) => {
@@ -47,17 +48,40 @@ const AboutUsSection: React.FC = () => {
     >
       <div className="max-w-6xl mx-auto px-4">
 
-        {/* IMAGES - FULL VIEW */}
-        <div className="grid md:grid-cols-2 gap-12 mb-16">
-          {[aboutImage, tanjiroImage].map((img, i) => (
-            <div key={i} className="overflow-hidden rounded-2xl bg-black shadow-2xl">
-              <img
-                src={img}
-                alt="About Pulse Gym"
-                className="w-full h-[400px] md:h-[520px] object-contain"
-              />
-            </div>
-          ))}
+        {/* VIDEOS - SCROLLABLE GALLERY */}
+        <div className="relative mb-16 group">
+          <div className="flex gap-6 overflow-x-auto pb-8 snap-x snap-mandatory scrollbar-hide no-scrollbar">
+            {[
+              vid1,
+              vid2,
+              "https://assets.mixkit.co/videos/preview/mixkit-man-training-on-the-treadmill-22645-large.mp4",
+              
+            ].map((videoSrc, i) => (
+              <div 
+                key={i} 
+                className="flex-none w-[85%] md:w-[45%] lg:w-[31%] snap-center overflow-hidden rounded-2xl bg-black shadow-2xl relative aspect-[4/5] md:aspect-[3/4]"
+              >
+                <video
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 hover:scale-110"
+                >
+                  <source src={videoSrc} type="video/mp4" />
+                </video>
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+              </div>
+            ))}
+          </div>
+          {/* Custom Scroll Indicator for Desktop */}
+          <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 flex gap-2">
+            {[0, 1, 2, 3, 4].map((i) => (
+              <div key={i} className="h-1 w-8 rounded-full bg-pulse-yellow/20 overflow-hidden">
+                <div className="h-full bg-pulse-yellow animate-pulse" style={{ animationDelay: `${i * 0.2}s` }}></div>
+              </div>
+            ))}
+          </div>
         </div>
 
         {/* TEXT */}

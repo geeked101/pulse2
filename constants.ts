@@ -5,6 +5,7 @@ export const APP_NAME = "The Pulse Fitness Gym";
 export const NAVIGATION_LINKS: NavLink[] = [
   { id: 'home', label: 'Home' },
   { id: 'about', label: 'About Us' },
+  { id: 'trainers', label: 'Trainers' },
   { id: 'schedule', label: 'Schedule' },
   { id: 'pricing', label: 'Pricing' },
   { id: 'testimonials', label: 'Testimonials' },
@@ -13,94 +14,113 @@ export const NAVIGATION_LINKS: NavLink[] = [
 
 export const PRICING_PACKAGES: PricingPackage[] = [
   {
-    id: 'starter',
-    name: 'Starter Spark',
+    id: 'individual-daily',
+    name: 'Individual Daily',
     price: '600',
     priceFrequency: '/day',
-    features: ['Access to Cardio Zone', 'Locker Rooms', 'Basic Fitness Assessment'],
+    features: ['Single Gym Access', 'Floor Trainer Guidance', 'Cardio & Weights'],
     isLimitedTime: false,
-    ctaText: 'Get Started',
+    ctaText: 'Visit Today',
   },
   {
-    id: 'summer-surge',
-    name: 'Summer Surge',
-    price: '4,500',
-    priceFrequency: '/month',
-    features: [
-      'All Starter Spark Benefits',
-      'Access to Weight Training Area',
-      'Unlimited Group Fitness Classes',
-      'Nutrition Quick Guide',
-    ],
-    isLimitedTime: true,
-    validMonths: [4, 5, 6], // May, June, July
-    highlight: true,
-    ctaText: 'Join The Surge',
-  },
-  {
-    id: 'pro-pulse',
-    name: 'Pro Pulse',
-    price: '6,500',
-    priceFrequency: '/month',
-    features: [
-      'All Summer Surge Benefits (Year-round)',
-      'Access to Functional Training Zone',
-      'Sauna & Steam Room Access',
-      '1x Monthly Guest Pass',
-    ],
+    id: 'duo-daily',
+    name: 'Duo Daily',
+    price: '1,100',
+    priceFrequency: '/day',
+    features: ['Access for 2 People', 'Partner Workout', 'Floor Trainer Guidance'],
     isLimitedTime: false,
-    highlight: false,
-    ctaText: 'Go Pro',
+    ctaText: 'Train with a Friend',
   },
   {
-    id: 'elite-energize',
-    name: 'Elite Energize',
-    price: '12,000',
-    priceFrequency: '/month',
-    features: [
-      'All Pro Pulse Benefits',
-      '2x Personal Training Sessions/Month',
-      'Personalized Workout Plan',
-      'Towel Service',
-      'Smoothie Bar Discount',
-    ],
+    id: 'weekly',
+    name: 'Weekly Pass',
+    price: '2,000',
+    priceFrequency: '/week',
+    features: ['7 Consecutive Days Access', 'All Gym Zones', 'Floor Trainer Guidance'],
     isLimitedTime: false,
-    ctaText: 'Become Elite',
+    ctaText: 'Get Weekly Pass',
   },
   {
-    id: 'power-pack-10',
-    name: 'Power Pack 10',
+    id: 'individual-monthly',
+    name: 'Individual Monthly',
     price: '5,000',
-    priceFrequency: '/10 sessions',
-    features: ['10 Gym Access Passes', 'Valid for 3 Months', 'Access to All Zones', 'No Commitment'],
+    priceFrequency: '/month',
+    features: ['Unlimited Access', 'Floor Trainer Guidance', 'Free Fitness Assessment', 'Locker Access'],
     isLimitedTime: false,
-    ctaText: 'Grab Pack',
+    highlight: true,
+    ctaText: 'Go Individual',
+  },
+  {
+    id: 'duo-monthly',
+    name: 'Duo Monthly',
+    price: '9,500',
+    priceFrequency: '/month',
+    features: ['Price for 2 People', 'Unlimited Access', 'Partner Training Support', 'Save 500/- Monthly'],
+    isLimitedTime: false,
+    ctaText: 'Join as Duo',
+  },
+  {
+    id: 'three-months',
+    name: '3 Months Power',
+    price: '14,000',
+    priceFrequency: '/3 months',
+    features: ['Quarterly Commitment', 'Full Gym Access', 'Strength & HIIT focus'],
+    isLimitedTime: false,
+    ctaText: 'Commit to 3 Months',
+  },
+  {
+    id: 'six-months',
+    name: '6 Months Elite',
+    price: '26,000',
+    priceFrequency: '/6 months',
+    features: ['Bi-Annual Membership', 'Personalized Workout Plan', 'Priority Support'],
+    isLimitedTime: false,
+    ctaText: 'Go Elite',
   },
   {
     id: 'annual-champion',
-    name: 'Annual Champion',
-    price: '65,000',
+    name: '1 Year Champion',
+    price: '48,000',
     priceFrequency: '/year',
-    features: ['Equivalent to Pro Pulse', '2 Months Free (vs. Monthly)', 'Priority Class Booking', 'Annual Fitness Review'],
+    features: ['Best Value Package', 'Access 365 Days', 'Annual Fitness Evolution', 'Free Gym Merch'],
     isLimitedTime: false,
-    ctaText: 'Be a Champion',
+    ctaText: 'Become a Champion',
   },
 ];
 
 
 export const SCHEDULE_DATA: ScheduleEntry[] = [
-  { day: 'Monday', time: '6:00 AM - 7:00 AM', className: 'Sunrise Cycle', instructor: 'Alex R.' },
-  { day: 'Monday', time: '5:30 PM - 6:30 PM', className: 'Strength Circuit', instructor: 'Maria V.' },
-  { day: 'Tuesday', time: '9:00 AM - 10:00 AM', className: 'Yoga Flow', instructor: 'Chloe S.' },
-  { day: 'Tuesday', time: '6:00 PM - 7:00 PM', className: 'HIIT Blast', instructor: 'Mark P.' },
-  { day: 'Wednesday', time: '7:00 AM - 8:00 AM', className: 'Core Fusion', instructor: 'Alex R.' },
-  { day: 'Wednesday', time: '6:30 PM - 7:30 PM', className: 'Zumba Party', instructor: 'Sofia L.' },
-  { day: 'Thursday', time: '9:00 AM - 10:00 AM', className: 'Pilates Sculpt', instructor: 'Chloe S.' },
-  { day: 'Thursday', time: '6:00 PM - 7:00 PM', className: 'Boxing Fit', instructor: 'Mark P.' },
-  { day: 'Friday', time: '6:00 AM - 7:00 AM', className: 'Full Body Burn', instructor: 'Maria V.' },
-  { day: 'Friday', time: '5:00 PM - 6:00 PM', className: 'Flex & Stretch', instructor: 'Sofia L.' },
-  { day: 'Saturday', time: '10:00 AM - 11:30 AM', className: 'Weekend Warrior Bootcamp', instructor: 'Team Pulse' },
-  { day: 'Sunday', time: '11:00 AM - 12:00 PM', className: 'Restorative Yoga', instructor: 'Chloe S.' },
+  // Monday
+  { day: 'Monday', time: '6:00 AM - 7:00 AM', className: 'KATABOX', instructor: 'Pulse Team' },
+  { day: 'Monday', time: '6:00 PM - 7:00 PM', className: 'AEROFLOOR', instructor: 'Pulse Team' },
+  { day: 'Monday', time: 'WOD', className: 'Full Body Training', instructor: 'Daily Focus' },
+  
+  // Tuesday
+  { day: 'Tuesday', time: '6:00 AM - 7:00 AM', className: 'SPIN', instructor: 'Pulse Team' },
+  { day: 'Tuesday', time: '6:00 PM - 7:00 PM', className: 'CIRCUIT & TONING', instructor: 'Pulse Team' },
+  { day: 'Tuesday', time: 'WOD', className: 'Upper Body Push', instructor: 'Daily Focus' },
+
+  // Wednesday
+  { day: 'Wednesday', time: '6:00 AM - 7:00 AM', className: 'TABATA', instructor: 'Pulse Team' },
+  { day: 'Wednesday', time: '6:00 PM - 7:00 PM', className: 'AEROSTEP & TONING', instructor: 'Pulse Team' },
+  { day: 'Wednesday', time: 'WOD', className: 'Lower Body (Legs)', instructor: 'Daily Focus' },
+
+  // Thursday
+  { day: 'Thursday', time: '6:00 AM - 7:00 AM', className: 'HIIT', instructor: 'Pulse Team' },
+  { day: 'Thursday', time: '6:00 PM - 7:00 PM', className: 'SPIN', instructor: 'Pulse Team' },
+  { day: 'Thursday', time: 'WOD', className: 'Upper Body Pull', instructor: 'Daily Focus' },
+
+  // Friday
+  { day: 'Friday', time: '6:00 AM - 7:00 AM', className: 'STRENGTH TRAINING', instructor: 'Pulse Team' },
+  { day: 'Friday', time: '6:00 PM - 7:00 PM', className: 'KATABOX & FULL CORE', instructor: 'Pulse Team' },
+  { day: 'Friday', time: 'WOD', className: 'Glutes Focus', instructor: 'Daily Focus' },
+
+  // Saturday
+  { day: 'Saturday', time: '10:00 AM - 12:00 PM', className: 'BOOTCAMP', instructor: 'Pulse Team' },
+  { day: 'Saturday', time: 'WOD', className: 'Cardio/HIIT', instructor: 'Daily Focus' },
+
+  // Sunday
+  { day: 'Sunday', time: 'All Day', className: 'RECOVERY AND REST', instructor: 'Self Care' },
 ];
 
 export const ABOUT_US_CONTENT = {
@@ -144,12 +164,17 @@ export const TESTIMONIALS = [
 ];
 
 export const CONTACT_INFO = {
-  address: "Kitisuru Mall",
-  phone: "0702063163",
-  email: "kjeff8244@gmail.com",
+  address: "Kitisuru West Mall, along Kirawa Road, next to Kirawa road school",
+  locationDetails: "1.9 km from Ngecha, Peponi and Red Hill Link Roads interchange",
+  phone: "0117 619 114",
+  email: "pulsefitnessgym25@gmail.com",
+  socials: {
+    instagram: "pulsefitnessgym25",
+    tiktok: "pulsefitnessgym25"
+  },
   hours: [
-    "Monday - Friday: 5:00 AM - 10:00 PM",
-    "Saturday: 7:00 AM - 8:00 PM",
-    "Sunday: 8:00 AM - 6:00 PM"
+    "Monday - Friday: 5:30 AM - 9:00 PM",
+    "Saturday/Holidays: 7:00 AM - 7:00 PM",
+    "Sunday: Closed (Recovery & Rest)"
   ]
 };
